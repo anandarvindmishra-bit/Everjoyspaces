@@ -30,13 +30,22 @@ If an email alert fails, the enquiry is still saved in the inbox.
 
 ## Put it online
 
-The site needs a host that runs Node.js and keeps files on a disk, such as Render, Railway or a VPS. Hosting for static files only will show the pages, but the form will not work.
+The site needs a host that runs Node.js and keeps files on a disk. Hosting for static files only shows the pages, but the form won't work.
 
-1. Upload this folder, or push it to a Git repository the host can read.
-2. Build command: `npm ci --omit=dev`. Start command: `npm start`. A `Dockerfile` is included if your host prefers one.
-3. Add a persistent disk and point `DB_FILE` at it, for example `/data/everjoy.db`. Without one, enquiries are lost at each redeploy.
-4. Add the settings above, with `TRUST_PROXY=1`.
-5. Point www.everjoyspaces.com at the host and turn on HTTPS. The inbox password is only safe over HTTPS.
+### On Render (set up in `render.yaml`)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/anandarvindmishra-bit/Everjoyspaces)
+
+1. Click the button above, or in Render choose **New > Blueprint** and pick this repository.
+2. When Render asks, enter a long `ADMIN_PASSWORD` for the enquiries inbox. Fill in the `SMTP_` settings to get email alerts, or leave them empty for now.
+3. Create the site. It runs on Render's paid Starter plan with a 1 GB disk, so enquiries survive restarts and updates.
+4. In the service's **Settings > Custom Domains**, add www.everjoyspaces.com and follow Render's DNS steps. Render adds HTTPS for you.
+
+Every push to `main` updates the live site.
+
+### Elsewhere
+
+Build with `npm ci --omit=dev` and start with `npm start`, or use the `Dockerfile`. Put `DB_FILE` on a persistent disk, set `TRUST_PROXY=1` behind a proxy, and turn on HTTPS: the inbox password is only safe over HTTPS.
 
 Back up the database file regularly, or download the CSV from the inbox.
 

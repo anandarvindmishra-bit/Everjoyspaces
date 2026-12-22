@@ -1,0 +1,43 @@
+# Render setup for the Everjoy Spaces website.
+# In Render: New > Blueprint, then pick this repository.
+
+services:
+  - type: web
+    name: everjoy-spaces
+    runtime: node
+    # The paid Starter plan is needed for the disk that keeps enquiries.
+    plan: starter
+    region: singapore
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: enquiries
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DB_FILE
+        value: /var/data/everjoy.db
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ADMIN_USER
+        value: admin
+      # Render asks you for these when you create the site.
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_PORT
+        value: "465"
+      - key: MAIL_FROM
+        value: hello@everjoyspaces.com
+      - key: NOTIFY_TO
+        value: hello@everjoyspaces.com
