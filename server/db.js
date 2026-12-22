@@ -1,10 +1,15 @@
 import { mkdirSync } from "node:fs";
-import { dirname } from "node:path";
+import { homedir } from "node:os";
+import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
 export const STATUSES = ["New", "Contacted", "Quoted", "Won", "Closed"];
 
-export function openDb(file) {
+// "~/..." means a folder in the home directory, which hosts such as Hostinger keep between updates.
+export const resolvePath = (file) => (file.startsWith("~/") ? join(homedir(), file.slice(2)) : file);
+
+export function openDb(path) {
+  const file = resolvePath(path);
   if (file !== ":memory:") mkdirSync(dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec("PRAGMA journal_mode = WAL");

@@ -12,7 +12,7 @@ cp .env.example .env
 npm start
 ```
 
-Open http://localhost:3000. Before you start, set `ADMIN_PASSWORD` in `.env` to turn on the inbox at http://localhost:3000/admin.
+Open http://localhost:3000. Before you start, set `ADMIN_PASSWORD` in `.env`, and `TRUST_PROXY=0` since there's no proxy on your computer, to turn on the inbox at http://localhost:3000/admin.
 
 ## Settings
 
@@ -23,14 +23,28 @@ All settings are in `.env`, and each one is explained in `.env.example`.
 | `ADMIN_PASSWORD` | Turns on the inbox. Use a long, unique password. |
 | `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` | Turn on email alerts for new enquiries. |
 | `NOTIFY_TO` | Who gets the alerts. Default: hello@everjoyspaces.com |
-| `DB_FILE` | Where enquiries are stored. |
-| `TRUST_PROXY` | Set to `1` on most hosts (Render, Railway, Nginx). |
+| `DB_FILE` | Where enquiries are stored. `~/` means your home folder. |
+| `TRUST_PROXY` | `1` on Hostinger, Render and Nginx. `0` with no proxy. |
 
 If an email alert fails, the enquiry is still saved in the inbox.
 
 ## Put it online
 
-The site needs a host that runs Node.js and keeps files on a disk. Hosting for static files only shows the pages, but the form won't work.
+The site needs a host that runs Node.js and keeps the enquiries database between updates. Hosting for static files only shows the pages, but the form won't work.
+
+### On Hostinger
+
+1. In hPanel, go to **Websites > Add Website > Push your code, we host it**.
+2. Choose **Connect with GitHub**, allow access to this repository, select it and click **Deploy**.
+3. Check the settings:
+   - Framework: **Express**
+   - Node.js version: **24**
+   - Entry file: `server/index.js`
+   - Package manager: **npm**. Leave the build command empty.
+4. In the environment variables, enter a long `ADMIN_PASSWORD`. Keep `DB_FILE=~/everjoy-data/everjoy.db` and `TRUST_PROXY=1`.
+5. Click **Deploy**, then connect the domain www.everjoyspaces.com to the app.
+
+Every push to `main` updates the live site. Enquiries stay in `~/everjoy-data`, outside the folders Hostinger replaces on each update.
 
 ### On Render (set up in `render.yaml`)
 

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { createApp } from "../server/app.js";
-import { openDb } from "../server/db.js";
+import { homedir } from "node:os";
+import { openDb, resolvePath } from "../server/db.js";
 
 const good = { name: "Asha Rao", phone: "+91 98200 00000", homeType: "2BHK", budget: "₹10 lacs", message: "Kitchen\nand mandir" };
 const auth = { Authorization: "Basic " + Buffer.from("admin:test-pass").toString("base64") };
@@ -83,4 +84,9 @@ test("limits repeated enquiries", async () => {
   for (let i = 0; i < 13; i++) last = await send(good);
   assert.equal(last.status, 429);
   assert.match((await last.json()).error, /15 minutes/);
+});
+
+test("puts ~/ paths in the home folder", () => {
+  assert.equal(resolvePath("~/everjoy-data/everjoy.db"), `${homedir()}/everjoy-data/everjoy.db`);
+  assert.equal(resolvePath("data/everjoy.db"), "data/everjoy.db");
 });
