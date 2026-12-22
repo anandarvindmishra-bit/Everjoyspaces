@@ -1,0 +1,14 @@
+.bar { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 16px; }
+.bar .btn { min-height: 44px; padding: 8px 20px; font-size: 16px; }
+main { padding-block: 24px 80px; }
+main h1 { font-size: 44px; }
+.tools { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+.tools label { font-weight: 600; flex: 1 1 200px; max-width: 340px; }
+.tools input, .tools select, .item select { display: block; width: 100%; min-height: 46px; padding: 8px 12px; border: 1.5px solid #8aa299; border-radius: 10px; background: #fff; color: var(--ink); font: 16px/1.4 var(--body); }
+.item { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 170px; gap: 12px 32px; padding: 22px 0; border-top: 1px solid var(--line); }
+.item h2 { font-size: 22px; letter-spacing: 0; line-height: 1.25; }
+.item time { color: var(--soft); font-size: 15px; }
+.item .msg { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 8px; }
+.item a { display: inline-block; padding-block: 4px; overflow-wrap: anywhere; }
+.item .del { background: none; border: 0; min-height: 44px; padding: 0; color: #b3261e; font: 600 16px/1 var(--body); text-decoration: underline; cursor: pointer; }
+@media (max-width: 800px) { .item { grid-template-columns: minmax(0, 1fr); } }

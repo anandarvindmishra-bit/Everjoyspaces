@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Enquiries, Everjoy Spaces</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="bar wrap">
+  <img src="/img/logo.svg" alt="Everjoy Spaces" width="160" height="23">
+  <a class="btn btn-green" href="/admin/enquiries.csv">Download CSV</a>
+</header>
+<main class="wrap">
+  <h1 id="title">Enquiries</h1>
+  <div class="tools">
+    <label>Search <input id="search" type="search" placeholder="Name, phone, area"></label>
+    <label>Status <select id="filter"><option value="">All</option></select></label>
+  </div>
+  <p id="note" role="status">Loading enquiries…</p>
+  <ul id="list"></ul>
+</main>
+<script type="module" src="/admin/admin.js"></script>
+</body>
+</html>
