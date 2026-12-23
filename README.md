@@ -1,6 +1,14 @@
 # Everjoy Spaces website
 
-The public website, a contact form that saves every enquiry, email alerts, and a private inbox at `/admin`.
+The public website, a contact form that saves every enquiry, email alerts, customer accounts with a project portal, and private team pages at `/admin`.
+
+## Customer accounts
+
+- Customers create an account at `/signup` and sign in at `/login`.
+- Their project page at `/portal` has tabs for flat details, address, location, quotation, revised quotation, scope, additional scope, latest update, live updates, watch live, and comments and instructions.
+- Your team fills in quotations, scope, updates with photos and the camera link from **/admin > Customers**.
+- Forgotten passwords: reset them from the customer's page in `/admin`.
+- Site photos are stored next to the database, in `uploads/`. Back up that folder with the database.
 
 ## Run it on your computer
 

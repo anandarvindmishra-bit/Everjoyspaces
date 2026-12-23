@@ -12,3 +12,33 @@ main h1 { font-size: 44px; }
 .item a { display: inline-block; padding-block: 4px; overflow-wrap: anywhere; }
 .item .del { background: none; border: 0; min-height: 44px; padding: 0; color: #b3261e; font: 600 16px/1 var(--body); text-decoration: underline; cursor: pointer; }
 @media (max-width: 800px) { .item { grid-template-columns: minmax(0, 1fr); } }
+
+.anav { display: flex; gap: 6px; margin-right: auto; margin-left: 24px; }
+.anav a { padding: 10px 16px; border-radius: 99px; font-weight: 700; text-decoration: none; }
+.anav a[aria-current=page] { background: var(--mint); color: var(--green-deep); }
+.anav a:not([aria-current]):hover { text-decoration: underline; }
+@media (max-width: 640px) { .bar { flex-wrap: wrap; } .anav { order: 3; margin: 0; width: 100%; } }
+
+/* Customers and project editor */
+.item.cust .btn { min-height: 44px; padding: 8px 18px; font-size: 15px; margin-top: 10px; }
+.item.cust h2 a { color: inherit; }
+.ptabs.side a { text-decoration: none; }
+#main .card { scroll-margin-top: 20px; }
+#main .card h2 { font-size: 28px; margin-bottom: 8px; }
+.ph1 { font-size: clamp(32px, 4vw, 44px); }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px 24px; margin-top: 16px; }
+.kv dt { font-size: 14px; color: var(--soft); }
+.kv dd { font-weight: 600; overflow-wrap: anywhere; }
+.hists { display: grid; gap: 8px; margin: 12px 0; }
+.scroll { overflow-x: auto; }
+.qtable.edit { min-width: 760px; }
+.qtable.edit td { padding: 6px 6px 6px 0; border: 0; }
+.qtable.edit input { width: 100%; min-height: 42px; padding: 8px 10px; border: 1.5px solid #8aa299; border-radius: 8px; font: 15px/1.3 var(--body); }
+.qtable.edit td:nth-child(1) { width: 16%; } .qtable.edit td:nth-child(2) { width: 38%; } .qtable.edit td:nth-child(3) { width: 8%; } .qtable.edit td:nth-child(4) { width: 9%; } .qtable.edit td:nth-child(5) { width: 12%; }
+.inline { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.inline input { width: 130px; min-height: 42px; padding: 8px 10px; border: 1.5px solid #8aa299; border-radius: 8px; font: 15px/1 var(--body); }
+#main select, .sitem select { min-height: 44px; padding: 8px 10px; border: 1.5px solid #8aa299; border-radius: 10px; background: #fff; font: 15px/1.2 var(--body); color: var(--ink); }
+#main .field select { width: 100%; min-height: 52px; font-size: 17px; }
+#main .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+#main .sitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
+#main .linkish { display: inline; margin: 0; min-height: 0; }

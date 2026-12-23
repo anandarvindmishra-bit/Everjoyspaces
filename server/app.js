@@ -1,16 +1,23 @@
 import { createHash, timingSafeEqual } from "node:crypto";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 import { STATUSES } from "./db.js";
+import { createPortal } from "./portal.js";
+import { openStore } from "./store.js";
+import { createTeam } from "./team.js";
 import { validateEnquiry } from "./validate.js";
 
 const dir = (name) => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const hash = (s) => createHash("sha256").update(s).digest();
 
-export function createApp({ db, sendMail = null, adminUser = "admin", adminPassword = "", trustProxy = 0, formLimit = 8 }) {
+export function createApp({ db, sendMail = null, notify = () => {}, adminUser = "admin", adminPassword = "", trustProxy = 0, formLimit = 8, uploadsDir }) {
   const app = express();
+  const store = openStore(db.sql);
+  const uploads = uploadsDir || (db.file === ":memory:" ? join(tmpdir(), "everjoy-uploads") : join(dirname(db.file), "uploads"));
   app.set("trust proxy", trustProxy);
   app.use(
     helmet({
@@ -19,7 +26,9 @@ export function createApp({ db, sendMail = null, adminUser = "admin", adminPassw
           defaultSrc: ["'self'"],
           styleSrc: ["'self'"],
           fontSrc: ["'self'"],
-          imgSrc: ["'self'", "data:"],
+          imgSrc: ["'self'", "data:", "blob:"],
+          // Site cameras and Google Maps are shown in frames.
+          frameSrc: ["'self'", "https:"],
           upgradeInsecureRequests: null,
         },
       },
@@ -84,8 +93,13 @@ export function createApp({ db, sendMail = null, adminUser = "admin", adminPassw
     const rows = db.list().map((e) => cols.map((c) => cell(e[c])).join(","));
     res.type("text/csv").attachment("everjoy-enquiries.csv").send(`﻿${[cols.join(","), ...rows].join("\r\n")}`);
   });
+  admin.use(createTeam({ store, uploadsDir: uploads }));
   admin.use(express.static(dir("admin")));
   app.use("/admin", admin);
+
+  // Customer accounts
+  app.use(createPortal({ store, notify, uploadsDir: uploads }));
+  for (const page of ["signup", "login", "portal"]) app.get(`/${page}`, (_req, res) => res.sendFile(dir(`public/${page}.html`)));
 
   app.use("/fonts", express.static(dir("public/fonts"), { maxAge: "1y", immutable: true }));
   app.use("/img", express.static(dir("public/img"), { maxAge: "7d" }));
@@ -96,7 +110,7 @@ export function createApp({ db, sendMail = null, adminUser = "admin", adminPassw
   app.use((err, _req, res, _next) => {
     const status = err.status >= 400 && err.status < 500 ? err.status : 500;
     if (status === 500) console.error(err);
-    res.status(status).json({ error: status === 500 ? "Your enquiry was not sent. Try again, or WhatsApp us on +91 8169779063." : "That request could not be read." });
+    res.status(status).json({ error: status === 500 ? "That didn't work because of a problem on our side. Try again, or WhatsApp us on +91 8169779063." : "That request could not be read." });
   });
   return app;
 }

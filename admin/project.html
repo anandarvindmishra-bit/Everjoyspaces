@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Project, Everjoy Spaces</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/portal.css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="app">
+<header class="ptop"><div class="wrap">
+  <img src="/img/logo.svg" alt="Everjoy Spaces" width="160" height="23">
+  <nav class="anav" aria-label="Team pages"><a href="/admin/">Enquiries</a><a href="/admin/customers.html" aria-current="page">Customers</a></nav>
+</div></header>
+<div class="wrap pbody">
+  <nav class="ptabs side" aria-label="Project sections">
+    <div class="group"><span id="side-name">Project</span>
+      <a class="ptab" href="#overview">Overview</a>
+      <a class="ptab" href="#details">Customer's details</a>
+      <a class="ptab" href="#quotes">Quotations</a>
+      <a class="ptab" href="#scope">Scope and extra work</a>
+      <a class="ptab" href="#updates">Updates and photos</a>
+      <a class="ptab" href="#talk">Comments</a>
+    </div>
+  </nav>
+  <main id="main"><p id="note" role="status">Loading project…</p></main>
+</div>
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-btn" hidden></button></div>
+<script type="module" src="/admin/project.js"></script>
+</body>
+</html>

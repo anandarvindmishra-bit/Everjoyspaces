@@ -39,6 +39,8 @@ export function openDb(path) {
     list: () => all.all(),
     setStatus: (id, status) => setStatus.run(status, id).changes == 1,
     remove: (id) => remove.run(id).changes == 1,
+    sql: db,
+    file,
     close: () => db.close(),
   };
 }

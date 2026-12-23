@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Your project, Everjoy Spaces</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e7a5a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/portal.css">
+</head>
+<body class="app">
+<a class="skip" href="#panel">Skip to content</a>
+<header class="ptop">
+  <div class="wrap">
+    <a href="/"><img src="/img/logo.svg" alt="Everjoy Spaces" width="168" height="24"></a>
+    <div class="who"><span id="who"></span><button class="ghost" id="logout" type="button">Sign out</button></div>
+  </div>
+</header>
+
+<section class="phead">
+  <div class="wrap phead-grid">
+    <div>
+      <p class="hello" id="hello">Loading your project…</p>
+      <h1 id="title">Your home</h1>
+      <p class="stage-line" id="stage-line"></p>
+      <dl class="pfacts" id="facts"></dl>
+    </div>
+    <div class="meter" id="meter" role="img" aria-label="Progress">
+      <svg viewBox="0 0 200 250" aria-hidden="true">
+        <defs><clipPath id="arch"><path d="M14 250V100a86 86 0 0 1 172 0v150z"/></clipPath></defs>
+        <path d="M14 250V100a86 86 0 0 1 172 0v150z" fill="#0b4f3c"/>
+        <rect id="fill" x="0" y="250" width="200" height="0" fill="#ffb627" clip-path="url(#arch)"/>
+        <path d="M14 250V100a86 86 0 0 1 172 0v150" fill="none" stroke="#fff" stroke-width="5"/>
+      </svg>
+      <p class="pct"><span id="pct">0%</span><small>complete</small></p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap pbody">
+  <nav class="ptabs" id="tabs" role="tablist" aria-label="Your project"></nav>
+  <section id="panel" role="tabpanel" tabindex="-1" aria-live="polite"></section>
+</div>
+
+<dialog class="lightbox" id="lightbox">
+  <button type="button" id="lb-close">Close</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-btn" hidden></button></div>
+
+<script src="/js/portal.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Sign in, Everjoy Spaces</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e7a5a">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+<main class="auth">
+  <section class="auth-side">
+    <a href="/"><img src="/img/logo-white.svg" alt="Everjoy Spaces" width="188" height="27"></a>
+    <div>
+      <h1>Welcome back.</h1>
+      <p class="lead">See your latest update, approve work and watch your site live.</p>
+    </div>
+    <div class="arch-deco" aria-hidden="true"></div>
+  </section>
+
+  <section class="auth-main">
+    <form id="login" novalidate>
+      <h2>Sign in</h2>
+      <p class="switch">New to Everjoy Spaces? <a href="/signup">Create your account</a></p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="field">
+        <label for="login-id">Email or phone number</label>
+        <input id="login-id" name="login" autocomplete="username" maxlength="200" required>
+        <p class="err" id="login-err"></p>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw">
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required>
+          <button type="button" data-show="password">Show</button>
+        </div>
+        <p class="err" id="password-err"></p>
+      </div>
+      <button class="btn btn-sun btn-wide" type="submit">Sign in</button>
+      <p class="form-note">Forgot your password? <a href="https://wa.me/918169779063?text=Hi%2C%20please%20reset%20my%20Everjoy%20Spaces%20password." rel="noopener">WhatsApp us on +91 8169779063</a> and we'll reset it.</p>
+    </form>
+  </section>
+</main>
+<script src="/js/account.js" defer></script>
+</body>
+</html>

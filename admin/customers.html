@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Customers, Everjoy Spaces</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/portal.css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="bar wrap">
+  <img src="/img/logo.svg" alt="Everjoy Spaces" width="160" height="23">
+  <nav class="anav" aria-label="Team pages"><a href="/admin/">Enquiries</a><a href="/admin/customers.html" aria-current="page">Customers</a></nav>
+</header>
+<main class="wrap">
+  <h1>Customers</h1>
+  <div class="tools">
+    <label>Search <input id="search" type="search" placeholder="Name, phone, building, area"></label>
+    <label>Status <select id="filter"><option value="">All</option></select></label>
+  </div>
+  <p id="note" role="status">Loading customers…</p>
+  <ul id="list"></ul>
+</main>
+<script type="module" src="/admin/customers.js"></script>
+</body>
+</html>
