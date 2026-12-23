@@ -1,4 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +14,19 @@ import { validateEnquiry } from "./validate.js";
 
 const dir = (name) => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const hash = (s) => createHash("sha256").update(s).digest();
+
+// Hosts cache stylesheets and scripts for days. Each start of the server gets a new version tag,
+// added to every stylesheet and script link, so visitors get the new files right after an update.
+const BUILD = Date.now().toString(36);
+const pages = new Map();
+function page(name) {
+  if (!pages.has(name)) {
+    const html = readFileSync(dir(name), "utf8").replace(/((?:href|src)="[^"?#]+\.(?:css|js))"/g, `$1?v=${BUILD}"`);
+    pages.set(name, html);
+  }
+  return pages.get(name);
+}
+const sendPage = (name, status = 200) => (_req, res) => res.status(status).type("html").set("Cache-Control", "no-cache").send(page(name));
 
 export function createApp({ db, sendMail = null, notify = () => {}, adminUser = "admin", adminPassword = "", trustProxy = 0, formLimit = 8, uploadsDir }) {
   const app = express();
@@ -94,19 +108,21 @@ export function createApp({ db, sendMail = null, notify = () => {}, adminUser = 
     res.type("text/csv").attachment("everjoy-enquiries.csv").send(`﻿${[cols.join(","), ...rows].join("\r\n")}`);
   });
   admin.use(createTeam({ store, uploadsDir: uploads }));
-  admin.use(express.static(dir("admin")));
+  for (const name of ["index", "customers", "project"]) admin.get(name === "index" ? ["/", "/index.html"] : `/${name}.html`, sendPage(`admin/${name}.html`));
+  admin.use(express.static(dir("admin"), { index: false }));
   app.use("/admin", admin);
 
   // Customer accounts
   app.use(createPortal({ store, notify, uploadsDir: uploads }));
-  for (const page of ["signup", "login", "portal"]) app.get(`/${page}`, (_req, res) => res.sendFile(dir(`public/${page}.html`)));
+  app.get(["/", "/index.html"], sendPage("public/index.html"));
+  for (const name of ["signup", "login", "portal"]) app.get([`/${name}`, `/${name}.html`], sendPage(`public/${name}.html`));
 
   app.use("/fonts", express.static(dir("public/fonts"), { maxAge: "1y", immutable: true }));
   app.use("/img", express.static(dir("public/img"), { maxAge: "7d" }));
-  app.use(express.static(dir("public")));
+  app.use(express.static(dir("public"), { index: false }));
 
   app.use("/api", (_req, res) => res.status(404).json({ error: "Not found." }));
-  app.use((_req, res) => res.status(404).sendFile(dir("public/404.html")));
+  app.use(sendPage("public/404.html", 404));
   app.use((err, _req, res, _next) => {
     const status = err.status >= 400 && err.status < 500 ? err.status : 500;
     if (status === 500) console.error(err);

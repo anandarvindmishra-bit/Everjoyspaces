@@ -188,5 +188,16 @@ test("pages are served", async () => {
     const res = await fetch(base + page);
     assert.equal(res.status, 200, page);
     assert.match(res.headers.get("content-security-policy"), /frame-src 'self' https:/);
+    assert.match(await res.text(), /portal\.css\?v=\w+"|site\.css\?v=\w+"/);
   }
+});
+
+test("home and 404 pages carry versioned files", async () => {
+  const home = await fetch(base + "/");
+  assert.equal(home.status, 200);
+  assert.match(await home.text(), /href="css\/site\.css\?v=\w+"[\s\S]*src="js\/site\.js\?v=\w+"/);
+  const missing = await fetch(base + "/nope");
+  assert.equal(missing.status, 404);
+  assert.match(await missing.text(), /site\.css\?v=/);
+  assert.equal((await fetch(base + "/css/site.css?v=abc")).status, 200);
 });
