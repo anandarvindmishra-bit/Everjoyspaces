@@ -3,8 +3,8 @@
 body.app { background: var(--mint); }
 .ptop { background: #fff; }
 .ptop .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
-.ptop .who { display: flex; align-items: center; gap: 14px; font-weight: 600; }
-.ptop .who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptop .acct { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.ptop .acct span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ghost { min-height: 44px; padding: 8px 18px; border: 2px solid var(--green); border-radius: 99px; background: none; color: var(--green); font: 700 15px/1 var(--body); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
 .ghost:hover { background: var(--green); color: #fff; }
 
@@ -189,7 +189,7 @@ dialog.lightbox button { position: absolute; top: 10px; right: 10px; min-height:
   .meter .pct small { display: none; }
   .pfacts { gap: 10px 24px; margin-bottom: 24px; }
   .pfacts dd { font-size: 18px; }
-  .ptop .who span { display: none; }
+  .ptop .acct span { display: none; }
   .chips.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qtable thead { display: none; }
   .qtable tr:not(.sec) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
