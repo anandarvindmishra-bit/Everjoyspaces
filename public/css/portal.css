@@ -215,3 +215,7 @@ dialog.lightbox button { position: absolute; top: 10px; right: 10px; min-height:
 .mt { margin-top: 22px; }
 .compose.flat { margin-top: 0; border: 0; padding-top: 0; }
 .card.tint { background: var(--mint); }
+.chips.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.chips.three span { text-align: center; padding-inline: 8px; line-height: 1.2; }
+fieldset[aria-invalid=true] .chips span { border-color: #b3261e; }
+@media (max-width: 420px) { .chips.three { grid-template-columns: minmax(0, 1fr); } }

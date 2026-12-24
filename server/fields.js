@@ -52,11 +52,18 @@ export function clean(body, spec, { partial = false } = {}) {
   return Object.keys(errors).length ? { errors } : { value };
 }
 
-export const HOME_TYPES = ["1BHK", "2BHK", "3BHK", "4BHK", "Villa", "Other"];
+export const INTERESTS = ["Residential", "Commercial", "Property Purchase"];
+export const PROPERTY_TYPES = {
+  Residential: ["1BHK", "2BHK", "3BHK", "4BHK", "Villa", "Other"],
+  Commercial: ["Office", "Shop", "Showroom", "Restaurant", "Clinic", "Other"],
+  "Property Purchase": ["1BHK", "2BHK", "3BHK", "4BHK", "Villa", "Plot", "Office", "Shop", "Other"],
+};
+export const HOME_TYPES = [...new Set(Object.values(PROPERTY_TYPES).flat())];
 export const POSSESSION = ["Ready to move in", "Under construction", "Living there now"];
 
 export const projectRules = {
   flat: {
+    interest: rules.oneOf(INTERESTS, "Residential"),
     home_type: rules.oneOf(HOME_TYPES, "Other"),
     carpet_area: rules.text(20),
     floor: rules.text(20),

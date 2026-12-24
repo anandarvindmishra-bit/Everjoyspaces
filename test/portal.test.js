@@ -36,7 +36,7 @@ function client() {
   };
 }
 
-const asha = { name: "Asha Rao", phone: "+91 98200 11111", email: "Asha@Example.com", password: "kitchen-2026", home_type: "2BHK", area: "Thane", budget: "₹10 lacs", requirements: "Kitchen and wardrobes" };
+const asha = { name: "Asha Rao", phone: "+91 98200 11111", email: "Asha@Example.com", password: "kitchen-2026", location: "Thane", interest: "Commercial" };
 let a; // Asha's browser
 let projectId;
 
@@ -46,14 +46,14 @@ test("signs up, then rejects a duplicate and weak input", async () => {
   assert.equal(r.status, 201);
   assert.match(r.cookie, /everjoy_session=.+HttpOnly/i);
   assert.match(r.cookie, /SameSite=Lax/i);
-  assert.ok(alerts.some((s) => s.startsWith("New account: Asha Rao")));
+  assert.ok(alerts.some((s) => s === "New sign-up: Asha Rao, Commercial"));
 
   const dup = await client()("/api/auth/signup", { method: "POST", body: { ...asha, email: "asha@example.com" } });
   assert.equal(dup.status, 409);
   assert.ok(dup.body.errors.email && dup.body.errors.phone);
 
-  const bad = await client()("/api/auth/signup", { method: "POST", body: { name: "", phone: "12", email: "x", password: "short" } });
-  assert.deepEqual(Object.keys(bad.body.errors).sort(), ["email", "name", "password", "phone"]);
+  const bad = await client()("/api/auth/signup", { method: "POST", body: { name: "", phone: "12", email: "x", password: "short", interest: "Hotel" } });
+  assert.deepEqual(Object.keys(bad.body.errors).sort(), ["email", "interest", "location", "name", "password", "phone"]);
 
   const forged = await client()("/api/auth/signup", { method: "POST", body: { ...asha, email: "b@example.com", phone: "9820099999" }, headers: { "X-Everjoy": "" } });
   assert.equal(forged.status, 403);
@@ -63,7 +63,7 @@ test("shows only the signed-in customer's project", async () => {
   const r = await a("/api/portal");
   assert.equal(r.status, 200);
   assert.equal(r.body.user.email, "asha@example.com");
-  assert.equal(r.body.project.requirements, "Kitchen and wardrobes");
+  assert.equal(r.body.project.interest, "Commercial");
   assert.equal(r.body.project.area, "Thane");
   assert.equal(r.body.stages.length, 8);
   projectId = r.body.project.id;
@@ -80,9 +80,10 @@ test("signs in by email or phone, and out", async () => {
 });
 
 test("saves flat details, address and location", async () => {
-  let r = await a("/api/portal/project/flat", { method: "PATCH", body: { home_type: "3BHK", carpet_area: "1050", possession: "Ready to move in", move_in: "2027-04-01", requirements: "Open kitchen\nStudy" } });
+  let r = await a("/api/portal/project/flat", { method: "PATCH", body: { interest: "Residential", home_type: "3BHK", carpet_area: "1050", possession: "Ready to move in", move_in: "2027-04-01", requirements: "Open kitchen\nStudy" } });
   assert.equal(r.status, 200);
   assert.equal(r.body.project.home_type, "3BHK");
+  assert.equal(r.body.project.interest, "Residential");
   assert.equal(r.body.project.requirements, "Open kitchen\nStudy");
   r = await a("/api/portal/project/address", { method: "PATCH", body: { building: "Lodha Amara", city: "Thane", pincode: "4006" } });
   assert.equal(r.status, 422);
@@ -200,4 +201,14 @@ test("home and 404 pages carry versioned files", async () => {
   assert.equal(missing.status, 404);
   assert.match(await missing.text(), /site\.css\?v=/);
   assert.equal((await fetch(base + "/css/site.css?v=abc")).status, 200);
+});
+
+test("older databases get the new interest column", async () => {
+  const { DatabaseSync } = await import("node:sqlite");
+  const { openStore } = await import("../server/store.js");
+  const old = new DatabaseSync(":memory:");
+  old.exec("CREATE TABLE users (id INTEGER PRIMARY KEY); CREATE TABLE projects (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL UNIQUE)");
+  old.exec("INSERT INTO users VALUES (1); INSERT INTO projects (user_id) VALUES (1)");
+  openStore(old);
+  assert.equal(old.prepare("SELECT interest FROM projects").get().interest, "Residential");
 });

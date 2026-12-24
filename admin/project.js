@@ -55,7 +55,7 @@ function overview() {
 function details() {
   const p = d.project;
   const rows = [
-    ["Home type", p.home_type], ["Carpet area", p.carpet_area && `${p.carpet_area} sq ft`], ["Floor", p.floor], ["Bedrooms", p.bedrooms], ["Bathrooms", p.bathrooms],
+    ["Interested for", p.interest], ["Property type", p.home_type], ["Carpet area", p.carpet_area && `${p.carpet_area} sq ft`], ["Floor", p.floor], ["Bedrooms", p.bedrooms], ["Bathrooms", p.bathrooms],
     ["The flat is", p.possession], ["Budget", p.budget], ["Move in by", p.move_in && day(p.move_in)], ["Styles", p.style],
     ["Address", [p.flat_no, p.building, p.street, p.area, p.city, p.pincode].filter(Boolean).join(", ")], ["Landmark", p.landmark],
   ];

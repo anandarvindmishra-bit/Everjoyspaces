@@ -2,8 +2,8 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<title>Create your account, Everjoy Spaces</title>
-<meta name="description" content="Create your Everjoy Spaces account to share your requirements, see quotations, approve work and watch your site live.">
+<title>Sign up, Everjoy Spaces</title>
+<meta name="description" content="Sign up with Everjoy Spaces for residential or commercial interiors, or help buying a property.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e7a5a">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
@@ -15,11 +15,11 @@
   <section class="auth-side">
     <a href="/"><img src="/img/logo-white.svg" alt="Everjoy Spaces" width="188" height="27"></a>
     <div>
-      <h1>Your home, in one place.</h1>
-      <p class="lead">One account for everything about your project, from the first drawing to the day you get the keys.</p>
+      <h1>Your project, in one place.</h1>
+      <p class="lead">Homes, offices and shops, or help buying your next property. One account follows everything, from the first drawing to handover.</p>
     </div>
     <ul>
-      <li><span>Share your flat details and wishlist</span><span>Day 1</span></li>
+      <li><span>Share your property details and wishlist</span><span>Day 1</span></li>
       <li><span>See and approve your quotation</span><span>After site visit</span></li>
       <li><span>Track scope and extra work</span><span>Always</span></li>
       <li><span>Get progress updates with photos</span><span>Every milestone</span></li>
@@ -30,65 +30,53 @@
 
   <section class="auth-main">
     <form id="signup" novalidate>
-      <h2>Create your account</h2>
-      <p class="switch">Already have one? <a href="/login">Sign in</a></p>
+      <h2>Sign up</h2>
+      <p class="switch">Already have an account? <a href="/login">Login</a></p>
       <p class="form-error" id="form-error" role="alert" hidden></p>
 
       <div class="field">
-        <label for="name">Your name</label>
+        <label for="name">Name</label>
         <input id="name" name="name" autocomplete="name" maxlength="100" required>
         <p class="err" id="name-err"></p>
       </div>
       <div class="two">
         <div class="field">
-          <label for="phone">Phone or WhatsApp number</label>
+          <label for="phone">Mobile number</label>
           <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required>
           <p class="err" id="phone-err"></p>
         </div>
         <div class="field">
-          <label for="email">Email</label>
+          <label for="email">Email ID</label>
           <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
           <p class="err" id="email-err"></p>
         </div>
       </div>
       <div class="field">
-        <label for="password">Choose a password</label>
+        <label for="location">Location</label>
+        <input id="location" name="location" autocomplete="address-level2" maxlength="120" placeholder="For example, Ghatkopar, Mumbai" required>
+        <p class="err" id="location-err"></p>
+      </div>
+      <fieldset class="field" id="interest">
+        <legend>Interested for</legend>
+        <div class="chips three">
+          <label><input type="radio" name="interest" value="Residential"><span>Residential</span></label>
+          <label><input type="radio" name="interest" value="Commercial"><span>Commercial</span></label>
+          <label><input type="radio" name="interest" value="Property Purchase"><span>Property Purchase</span></label>
+        </div>
+        <p class="err" id="interest-err"></p>
+      </fieldset>
+      <div class="field">
+        <label for="password">Create a password</label>
         <div class="pw">
           <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="200" required aria-describedby="pw-hint">
           <button type="button" data-show="password">Show</button>
         </div>
-        <p class="hint" id="pw-hint">At least 8 characters.</p>
+        <p class="hint" id="pw-hint">At least 8 characters. You'll use it to login.</p>
         <p class="err" id="password-err"></p>
       </div>
 
-      <fieldset class="field">
-        <legend>Your home</legend>
-        <div class="chips wide">
-          <label><input type="radio" name="home_type" value="1BHK"><span>1BHK</span></label>
-          <label><input type="radio" name="home_type" value="2BHK" checked><span>2BHK</span></label>
-          <label><input type="radio" name="home_type" value="3BHK"><span>3BHK</span></label>
-          <label><input type="radio" name="home_type" value="4BHK"><span>4BHK</span></label>
-          <label><input type="radio" name="home_type" value="Villa"><span>Villa</span></label>
-          <label><input type="radio" name="home_type" value="Other"><span>Other</span></label>
-        </div>
-      </fieldset>
-      <div class="two">
-        <div class="field">
-          <label for="area">Building and area <small>(optional)</small></label>
-          <input id="area" name="area" maxlength="120" placeholder="For example, Lodha Amara, Thane">
-        </div>
-        <div class="field">
-          <label for="budget">Your budget <small>(optional)</small></label>
-          <input id="budget" name="budget" maxlength="60" placeholder="For example, ₹10 lacs">
-        </div>
-      </div>
-      <div class="field">
-        <label for="requirements">Your requirements <small>(optional)</small></label>
-        <textarea id="requirements" name="requirements" rows="5" maxlength="4000" placeholder="Rooms to do, kitchen and wardrobe needs, style you like, when you want to move in"></textarea>
-      </div>
-
-      <button class="btn btn-sun btn-wide" type="submit">Create account</button>
-      <p class="form-note">We use your details to plan your home and to contact you about your project.</p>
+      <button class="btn btn-sun btn-wide" type="submit">Sign up</button>
+      <p class="form-note">We use your details to contact you about your project.</p>
     </form>
   </section>
 </main>

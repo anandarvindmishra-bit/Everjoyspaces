@@ -3,7 +3,7 @@ import { join } from "node:path";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import { checkPassword, DUMMY_HASH, endSession, fromOurPages, hashPassword, sessionUserId, startSession } from "./auth.js";
-import { clean, HOME_TYPES, projectRules, rules } from "./fields.js";
+import { clean, INTERESTS, projectRules, rules } from "./fields.js";
 import { EXTRA_STATUSES, PROJECT_STATUSES, SCOPE_STATUSES, STAGES } from "./store.js";
 
 const signupRules = {
@@ -11,10 +11,8 @@ const signupRules = {
   email: rules.text(200),
   phone: rules.text(20),
   password: (v) => ({ value: typeof v === "string" ? v : "" }),
-  home_type: rules.oneOf(HOME_TYPES, "Other"),
-  area: rules.text(120),
-  budget: rules.text(60),
-  requirements: rules.long(4000),
+  location: rules.text(120),
+  interest: rules.oneOf(INTERESTS),
 };
 
 export function checkSignup(body) {
@@ -25,6 +23,8 @@ export function checkSignup(body) {
   const digits = value.phone.replace(/\D/g, "");
   if (!/^[+\d][\d\s().-]*$/.test(value.phone) || digits.length < 10 || digits.length > 15) errors.phone = "Enter a full phone number, with at least 10 digits.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email)) errors.email = "Enter your email address, like name@example.com.";
+  if (value.location.length < 2) errors.location = "Enter your location, like the area and city.";
+  if (!value.interest) errors.interest = "Choose what you're interested in.";
   if (value.password.length < 8) errors.password = "Use at least 8 characters.";
   else if (value.password.length > 200) errors.password = "Use 200 characters or fewer.";
   return Object.keys(errors).length ? { errors } : { value };
@@ -66,7 +66,7 @@ export function createPortal({ store, notify = () => {}, uploadsDir }) {
     try {
       userId = store.createAccount(
         { name: value.name, email: value.email, phone: value.phone, passwordHash },
-        { home_type: value.home_type, area: value.area, budget: value.budget, requirements: value.requirements },
+        { interest: value.interest, area: value.location },
       );
     } catch (err) {
       if (/UNIQUE/.test(err.message)) return res.status(409).json({ error: "An account already uses this email or phone number. Sign in instead." });
@@ -74,9 +74,8 @@ export function createPortal({ store, notify = () => {}, uploadsDir }) {
     }
     startSession(store, req, res, userId);
     res.status(201).json({ ok: true });
-    notify(`New account: ${value.name}, ${value.home_type}`, [
-      `Name: ${value.name}`, `Phone: ${value.phone}`, `Email: ${value.email}`, `Home: ${value.home_type}`,
-      `Area: ${value.area || "not given"}`, `Budget: ${value.budget || "not given"}`, "", value.requirements || "No requirements yet.",
+    notify(`New sign-up: ${value.name}, ${value.interest}`, [
+      `Name: ${value.name}`, `Mobile: ${value.phone}`, `Email: ${value.email}`, `Location: ${value.location}`, `Interested in: ${value.interest}`,
     ]);
   });
 

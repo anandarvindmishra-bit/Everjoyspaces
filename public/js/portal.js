@@ -10,8 +10,15 @@ const TABS = [
   ["Talk to us", [["comments", "Comments and instructions"]]],
 ];
 const TAB_IDS = TABS.flatMap(([, t]) => t.map(([id]) => id));
-const HOME_TYPES = ["1BHK", "2BHK", "3BHK", "4BHK", "Villa", "Other"];
+const INTERESTS = ["Residential", "Commercial", "Property Purchase"];
+const TYPES = {
+  Residential: ["1BHK", "2BHK", "3BHK", "4BHK", "Villa", "Other"],
+  Commercial: ["Office", "Shop", "Showroom", "Restaurant", "Clinic", "Other"],
+  "Property Purchase": ["1BHK", "2BHK", "3BHK", "4BHK", "Villa", "Plot", "Office", "Shop", "Other"],
+};
 const POSSESSION = ["Ready to move in", "Under construction", "Living there now"];
+const isHome = () => data.project.interest === "Residential";
+const detailsLabel = () => (isHome() ? "Flat details" : "Property details");
 
 let data = null;
 let current = "";
@@ -78,7 +85,11 @@ function renderHeader() {
   $("who").textContent = user.name;
   $("hello").textContent = `Hello, ${user.name.split(" ")[0]}`;
   const where = p.building || p.area || p.city;
-  $("title").textContent = `Your ${p.home_type && p.home_type !== "Other" ? p.home_type : "home"}${where ? ` at ${where}` : ""}`;
+  const type = p.home_type && p.home_type !== "Other" ? p.home_type : "";
+  $("title").textContent =
+    p.interest === "Property Purchase"
+      ? `Your property search${p.area || p.city ? ` in ${p.area || p.city}` : ""}`
+      : `Your ${type ? (p.interest === "Commercial" ? type.toLowerCase() : type) : p.interest === "Commercial" ? "commercial space" : "home"}${where ? ` at ${where}` : ""}`;
   $("stage-line").textContent = `Stage ${p.stage + 1} of ${stages.length}: ${stages[p.stage]}`;
   const latestQuote = [...quotations].reverse()[0];
   const facts = [
@@ -117,7 +128,8 @@ function renderTabs() {
   const b = badges();
   $("tabs").innerHTML = TABS.map(
     ([group, tabs]) =>
-      `<div class="group" role="presentation"><span>${group}</span>${tabs
+      `<div class="group" role="presentation"><span>${group === "Your home" && !isHome() ? "Your property" : group}</span>${tabs
+        .map(([id, label]) => [id, id === "flat" ? detailsLabel() : label])
         .map(
           ([id, label]) =>
             `<button class="ptab" role="tab" id="tab-${id}" aria-controls="panel" aria-selected="${id === current}" tabindex="${id === current ? 0 : -1}" data-tab="${id}"><span>${label}</span>${
@@ -230,23 +242,31 @@ function mapSrc(p) {
 const PANELS = {
   flat() {
     const p = data.project;
-    return `${head("Flat details", "Tell us about your home. Our designers use this to plan your layout and quotation.")}
+    const home = isHome();
+    const buying = p.interest === "Property Purchase";
+    const intro = buying
+      ? "Tell us what you're looking for. We'll shortlist properties that fit your budget and location."
+      : home
+        ? "Tell us about your home. Our designers use this to plan your layout and quotation."
+        : "Tell us about your space. Our designers use this to plan your layout and quotation.";
+    return `${head(detailsLabel(), intro)}
     <form class="card" data-form="flat" novalidate>
-      ${chips("home_type", "Home type", HOME_TYPES, p.home_type, "wide")}
+      ${chips("interest", "Interested for", INTERESTS, p.interest, "three")}
+      <div id="type-chips">${chips("home_type", buying ? "Property type" : home ? "Home type" : "Space type", TYPES[p.interest] || TYPES.Residential, p.home_type, "wide")}</div>
       <div class="grid2">
-        ${field("carpet_area", "Carpet area, in sq ft", p.carpet_area, { attrs: { inputmode: "numeric", maxlength: 20 } })}
-        ${field("floor", "Floor", p.floor, { attrs: { maxlength: 20 } })}
-        ${field("bedrooms", "Bedrooms", p.bedrooms, { attrs: { inputmode: "numeric", maxlength: 10 } })}
-        ${field("bathrooms", "Bathrooms", p.bathrooms, { attrs: { inputmode: "numeric", maxlength: 10 } })}
+        ${field("carpet_area", buying ? "Carpet area you need, in sq ft" : "Carpet area, in sq ft", p.carpet_area, { attrs: { inputmode: "numeric", maxlength: 20 } })}
+        ${field("floor", buying ? "Preferred floor" : "Floor", p.floor, { attrs: { maxlength: 20 } })}
+        ${field("bedrooms", home || buying ? "Bedrooms" : "Rooms or cabins", p.bedrooms, { attrs: { inputmode: "numeric", maxlength: 10 } })}
+        ${field("bathrooms", home || buying ? "Bathrooms" : "Washrooms", p.bathrooms, { attrs: { inputmode: "numeric", maxlength: 10 } })}
       </div>
-      ${chips("possession", "The flat is", POSSESSION, p.possession)}
+      ${chips("possession", buying ? "You'd like a property that's" : home ? "The flat is" : "The space is", POSSESSION, p.possession)}
       <div class="grid2">
         ${field("budget", "Your budget", p.budget, { attrs: { maxlength: 60, placeholder: "For example, ₹10 lacs" } })}
-        ${field("move_in", "When you'd like to move in", p.move_in, { attrs: { type: "date" } })}
+        ${field("move_in", buying ? "When you'd like to buy by" : home ? "When you'd like to move in" : "When you'd like to open", p.move_in, { attrs: { type: "date" } })}
       </div>
       ${field("style", "Styles you like", p.style, { attrs: { maxlength: 200, placeholder: "For example, warm wood, minimal, lots of storage" } })}
-      ${field("requirements", "Your requirements", p.requirements, { area: true, rows: 6, attrs: { maxlength: 4000, placeholder: "Rooms to do, kitchen and wardrobe needs, anything that must stay" } })}
-      ${saveFoot("Save flat details")}
+      ${field("requirements", "Your requirements", p.requirements, { area: true, rows: 6, attrs: { maxlength: 4000, placeholder: buying ? "Areas you prefer, must-haves, loan or ready cash" : "Rooms to do, storage needs, anything that must stay" } })}
+      ${saveFoot(`Save ${detailsLabel().toLowerCase()}`)}
     </form>`;
   },
 
@@ -460,7 +480,8 @@ panel.addEventListener("submit", async (e) => {
       data.project = r.project;
       renderHeader();
       if (kind === "location") go("location");
-      const label = { flat: "Flat details", address: "Address", location: "Location" }[kind];
+      if (kind === "flat") renderTabs();
+      const label = { flat: detailsLabel(), address: "Address", location: "Location" }[kind];
       (panel.querySelector(".saved") || status).textContent = `${label} saved.`;
     }
   } catch (err) {
@@ -469,6 +490,15 @@ panel.addEventListener("submit", async (e) => {
   } finally {
     button.disabled = false;
   }
+});
+
+// Changing "Interested for" swaps the list of property types.
+panel.addEventListener("change", (e) => {
+  if (e.target.name !== "interest") return;
+  const v = e.target.value;
+  const label = v === "Property Purchase" ? "Property type" : v === "Residential" ? "Home type" : "Space type";
+  const box = $("type-chips");
+  if (box) box.innerHTML = chips("home_type", label, TYPES[v], data.project.home_type, "wide");
 });
 
 panel.addEventListener("click", async (e) => {
@@ -561,7 +591,7 @@ async function poll() {
   }
   const start = location.hash.slice(1);
   go(TAB_IDS.includes(start) ? start : data.updates.length ? "latest" : "flat", false);
-  if (start === "flat" && !data.project.carpet_area) toast("Welcome! Add your flat details so we can start planning your home.");
+  if (start === "flat" && !data.project.carpet_area) toast(`Welcome! Add your ${detailsLabel().toLowerCase()} so we can get started.`);
   setInterval(poll, 30000);
   document.addEventListener("visibilitychange", () => !document.hidden && poll());
 })();

@@ -16,7 +16,7 @@ export const SCOPE_STATUSES = ["Planned", "In progress", "Done"];
 export const EXTRA_STATUSES = ["Requested", "Quoted", "Approved", "Declined", "In progress", "Done"];
 
 export const PROJECT_FIELDS = {
-  flat: ["home_type", "carpet_area", "floor", "bedrooms", "bathrooms", "possession", "budget", "move_in", "style", "requirements"],
+  flat: ["interest", "home_type", "carpet_area", "floor", "bedrooms", "bathrooms", "possession", "budget", "move_in", "style", "requirements"],
   address: ["flat_no", "building", "street", "area", "city", "pincode", "landmark"],
   location: ["map_link", "lat", "lng"],
   team: ["status", "stage", "progress", "camera_url", "camera_note"],
@@ -129,6 +129,10 @@ export function openStore(sql) {
     );
   `);
 
+  // Columns added after launch. Existing databases get them on the next start.
+  const projectCols = sql.prepare("PRAGMA table_info(projects)").all().map((c) => c.name);
+  if (!projectCols.includes("interest")) sql.exec("ALTER TABLE projects ADD COLUMN interest TEXT NOT NULL DEFAULT 'Residential'");
+
   const q = (s) => sql.prepare(s);
   const one = (s, ...a) => q(s).get(...a);
   const all = (s, ...a) => q(s).all(...a);
@@ -199,7 +203,7 @@ export function openStore(sql) {
     },
     listProjects: () =>
       all(`
-        SELECT p.id, p.created_at, p.updated_at, p.status, p.stage, p.progress, p.home_type, p.area, p.building, p.city, p.budget,
+        SELECT p.id, p.created_at, p.updated_at, p.status, p.stage, p.progress, p.interest, p.home_type, p.area, p.building, p.city, p.budget,
                u.id AS user_id, u.name, u.phone, u.email,
                (SELECT author FROM comments c WHERE c.project_id = p.id ORDER BY c.id DESC LIMIT 1) AS last_comment_by,
                (SELECT COUNT(*) FROM scope_items s WHERE s.project_id = p.id AND s.status = 'Requested') AS open_requests

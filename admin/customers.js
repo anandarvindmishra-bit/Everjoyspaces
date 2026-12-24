@@ -7,7 +7,8 @@ let stages = [];
 function render() {
   const q = $("search").value.trim().toLowerCase();
   const f = $("filter").value;
-  const shown = rows.filter((p) => (!f || p.status === f) && (!q || [p.name, p.phone, p.email, p.building, p.area, p.city].join(" ").toLowerCase().includes(q)));
+  const i = $("interest").value;
+  const shown = rows.filter((p) => (!f || p.status === f) && (!i || p.interest === i) && (!q || [p.name, p.phone, p.email, p.building, p.area, p.city].join(" ").toLowerCase().includes(q)));
   $("list").innerHTML = shown
     .map((p) => {
       const flags = [
@@ -17,7 +18,7 @@ function render() {
       return `<li class="item cust"><div><h2><a href="/admin/project.html?id=${p.id}">${esc(p.name)}</a></h2>
         <time datetime="${esc(p.created_at)}">Joined ${day(p.created_at)}</time>
         <div>${esc(p.phone)}</div><div>${esc(p.email)}</div></div>
-        <div><strong>${esc([p.home_type, p.building || p.area, p.city].filter(Boolean).join(", ") || "No flat details yet")}</strong>
+        <div><span class="chip wait">${esc(p.interest)}</span> <strong>${esc([p.home_type, p.building || p.area, p.city].filter(Boolean).join(", ") || "No property details yet")}</strong>
         <p>${esc(stages[p.stage] || "")}, ${p.progress}% complete${p.budget ? `. Budget: ${esc(p.budget)}` : ""}</p><p>${flags}</p></div>
         <div><span class="chip">${esc(p.status)}</span><p><a class="btn btn-green" href="/admin/project.html?id=${p.id}">Open project</a></p></div></li>`;
     })
@@ -31,6 +32,7 @@ function render() {
 
 $("search").addEventListener("input", render);
 $("filter").addEventListener("change", render);
+$("interest").addEventListener("change", render);
 
 try {
   const res = await fetch("/admin/api/projects");

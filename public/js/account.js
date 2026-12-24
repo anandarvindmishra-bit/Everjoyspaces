@@ -15,15 +15,17 @@ function showErrors(form, errors) {
   form.querySelectorAll(".err").forEach((p) => {
     const field = p.id.replace(/-err$/, "");
     const input = form.querySelector(`[name="${field}"]`) || $(field);
+    const group = input?.type === "radio" ? input.closest("fieldset") : null;
     const msg = errors[field] || "";
     p.textContent = msg;
     if (!input) return;
+    const target = group || input;
     if (msg) {
-      input.setAttribute("aria-invalid", "true");
-      input.setAttribute("aria-describedby", p.id);
+      target.setAttribute("aria-invalid", "true");
+      target.setAttribute("aria-describedby", p.id);
       first ||= input;
     } else {
-      input.removeAttribute("aria-invalid");
+      target.removeAttribute("aria-invalid");
     }
   });
   first?.focus();
@@ -66,8 +68,10 @@ if ($("signup")) {
     const errors = {};
     if (d.name.length < 2) errors.name = "Enter your name.";
     const digits = d.phone.replace(/\D/g, "");
-    if (digits.length < 10 || digits.length > 15) errors.phone = "Enter a full phone number, with at least 10 digits.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) errors.email = "Enter your email address, like name@example.com.";
+    if (digits.length < 10 || digits.length > 15) errors.phone = "Enter a full mobile number, with at least 10 digits.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) errors.email = "Enter your email ID, like name@example.com.";
+    if (d.location.length < 2) errors.location = "Enter your location, like the area and city.";
+    if (!d.interest) errors.interest = "Choose what you're interested in.";
     if (d.password.length < 8) errors.password = "Use at least 8 characters.";
     return errors;
   }, () => location.replace("/portal#flat"));
@@ -76,7 +80,7 @@ if ($("signup")) {
 if ($("login")) {
   wire($("login"), "/api/auth/login", (d) => {
     const errors = {};
-    if (!d.login) errors.login = "Enter your email or phone number.";
+    if (!d.login) errors.login = "Enter your email ID or mobile number.";
     if (!d.password) errors.password = "Enter your password.";
     return errors;
   }, next);
