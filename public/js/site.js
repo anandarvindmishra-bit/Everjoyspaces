@@ -143,3 +143,36 @@ $("again").addEventListener("click", () => {
   form.hidden = false;
   $("name").focus();
 });
+
+/* WhatsApp chat: the button opens a small chat box; sending opens WhatsApp with the visitor's message. */
+{
+  const WA = "https://wa.me/918169779063";
+  const box = $("wa-box");
+  const btn = $("wa-btn");
+  const text = $("wa-text");
+  const send = $("wa-send");
+  const link = () => `${WA}?text=${encodeURIComponent(text.value.trim() || "Hi Everjoy Spaces, I have a query.")}`;
+  const setOpen = (open) => {
+    box.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    if (open) text.focus();
+    else btn.focus();
+  };
+  send.href = link();
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    setOpen(box.hidden);
+  });
+  $("wa-close").addEventListener("click", () => setOpen(false));
+  text.addEventListener("input", () => (send.href = link()));
+  text.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      send.click();
+    }
+  });
+  send.addEventListener("click", () => setTimeout(() => { text.value = ""; send.href = link(); }, 0));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !box.hidden) setOpen(false);
+  });
+}

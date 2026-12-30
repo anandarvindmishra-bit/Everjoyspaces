@@ -260,6 +260,32 @@ h1 { font-size: clamp(44px, 6.6vw, 92px); line-height: .98; letter-spacing: -.03
 .foot a { color: #fff; display: inline-block; padding-block: 3px; }
 .foot .copy { grid-column: 1 / -1; font-size: 15px; }
 
+/* WhatsApp chat */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wa { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 25; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; --focus: var(--ink); }
+.wa-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 22px 0 16px; border-radius: 99px; background: #1fa855; color: #fff; font: 700 17px/1 var(--body); text-decoration: none; box-shadow: 0 6px 20px rgb(16 38 31 / .28); }
+.wa-btn:hover { background: #178a45; }
+.wa-box { width: min(340px, calc(100vw - 32px)); border-radius: 20px; overflow: hidden; background: #efeae2; box-shadow: 0 12px 40px rgb(16 38 31 / .3); }
+.wa-head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; background: var(--green-deep); color: #fff; }
+.wa-head > div { flex: 1; }
+.wa-avatar { flex: none; display: grid; place-items: end center; width: 40px; height: 40px; border-radius: 50%; background: #fff; overflow: hidden; }
+.wa-avatar i { width: 20px; height: 26px; border-radius: 10px 10px 0 0; background: var(--sun); }
+.wa-title { font-weight: 700; }
+.wa-sub { font-size: 14px; color: #c6d8d0; }
+.wa-x { min-height: 40px; padding: 0 12px; border: 0; border-radius: 99px; background: rgb(255 255 255 / .14); color: #fff; font: 600 14px/1 var(--body); cursor: pointer; }
+.wa-body { padding: 18px 16px 8px; }
+.wa-msg { max-width: 88%; padding: 10px 14px; border-radius: 4px 14px 14px 14px; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.45; }
+.wa-form { display: grid; gap: 10px; padding: 10px 16px 16px; }
+.wa-form textarea { width: 100%; min-height: 52px; padding: 10px 14px; border: 0; border-radius: 14px; background: #fff; color: var(--ink); font: 16px/1.4 var(--body); resize: none; }
+.wa-form textarea:focus { outline: 3px solid #1fa855; outline-offset: 0; }
+.wa-send { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 99px; background: #1fa855; color: #fff; font-weight: 700; text-decoration: none; }
+.wa-send:hover { background: #178a45; }
+@media (max-width: 600px) {
+  .wa-btn { padding: 0 16px; }
+  .wa-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media print { .wa { display: none; } }
+
 /* Smaller screens */
 @media (max-width: 1060px) {
   .steps { grid-template-columns: minmax(0, 1fr); gap: 40px; }
